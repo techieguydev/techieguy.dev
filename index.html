@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qadir | Senior Data & Backend Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <!-- EmailJS SDK — Replace USER_ID with your actual EmailJS public key -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] } } }
+        }
+    </script>
+    <style>
+        :root {
+            --bg:#FFFFFF;--bg-alt:#F0FDF4;--card:#FFFFFF;--border:#E2E8F0;--border-hover:#059669;
+            --text:#0F172A;--text-secondary:#475569;--text-tertiary:#94A3B8;--text-inverse:#FFF;
+            --green:#059669;--green-light:#ECFDF5;--green-dark:#047857;
+            --green-glow:rgba(5,150,105,.15);--green-glow-strong:rgba(5,150,105,.25);
+            --shadow-sm:0 1px 2px rgba(0,0,0,.05);--shadow-md:0 4px 6px -1px rgba(0,0,0,.06),0 2px 4px -2px rgba(0,0,0,.04);
+            --shadow-lg:0 10px 25px -5px rgba(0,0,0,.07);--shadow-xl:0 20px 50px -12px rgba(0,0,0,.1);
+            --shadow-green:0 10px 30px -5px rgba(5,150,105,.2);
+            --particle-color:5,150,105;--particle-opacity:.08;--particle-line:.05;
+            --nav-bg:rgba(255,255,255,.8);
+            --tag-bg:#F0FDF4;--tag-text:#047857;--tag-border:#BBF7D0;--tag-hover-bg:#DCFCE7;
+            --input-bg:#F8FAFC;--input-border:#E2E8F0;--skill-track:#E2E8F0;--timeline-track:#E2E8F0;
+            --marquee-text:#94A3B8;--toast-bg:rgba(255,255,255,.95);--toast-border:rgba(5,150,105,.2);--toast-text:#059669;
+            --orb-1:rgba(5,150,105,.08);--orb-2:rgba(6,182,212,.06);--orb-3:rgba(5,150,105,.04);
+            --cursor-glow:rgba(5,150,105,.12);--cursor-dot:#059669;--cursor-ring:rgba(5,150,105,.3);
+        }
+        [data-theme="dark"] {
+            --bg:#0C1222;--bg-alt:#111B2E;--card:#1A2332;--border:#1E3A5F;--border-hover:#34D399;
+            --text:#F1F5F9;--text-secondary:#94A3B8;--text-tertiary:#64748B;--text-inverse:#0F172A;
+            --green:#34D399;--green-light:rgba(52,211,153,.08);--green-dark:#6EE7B7;
+            --green-glow:rgba(52,211,153,.12);--green-glow-strong:rgba(52,211,153,.2);
+            --shadow-sm:0 1px 2px rgba(0,0,0,.3);--shadow-md:0 4px 6px -1px rgba(0,0,0,.3),0 2px 4px -2px rgba(0,0,0,.2);
+            --shadow-lg:0 10px 25px -5px rgba(0,0,0,.4);--shadow-xl:0 20px 50px -12px rgba(0,0,0,.5);
+            --shadow-green:0 10px 30px -5px rgba(52,211,153,.15);
+            --particle-color:52,211,153;--particle-opacity:.12;--particle-line:.06;
+            --nav-bg:rgba(12,18,34,.8);
+            --tag-bg:rgba(52,211,153,.08);--tag-text:#6EE7B7;--tag-border:rgba(52,211,153,.15);--tag-hover-bg:rgba(52,211,153,.15);
+            --input-bg:#0F172A;--input-border:#1E3A5F;--skill-track:#1E3A5F;--timeline-track:#1E3A5F;
+            --marquee-text:#64748B;--toast-bg:rgba(26,35,50,.95);--toast-border:rgba(52,211,153,.2);--toast-text:#34D399;
+            --orb-1:rgba(52,211,153,.06);--orb-2:rgba(6,182,212,.04);--orb-3:rgba(52,211,153,.03);
+            --cursor-glow:rgba(52,211,153,.1);--cursor-dot:#34D399;--cursor-ring:rgba(52,211,153,.35);
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{background:var(--bg);color:var(--text);transition:background .5s ease,color .5s ease;cursor:none}
+        ::selection{background:var(--green);color:#fff}
+        ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}::-webkit-scrollbar-thumb:hover{background:var(--green)}
+
+        #preloader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+        #preloader.hidden{opacity:0;visibility:hidden}
+        .loader-ring{width:56px;height:56px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--green);animation:spin .8s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
+
+        #particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+        /* ===== ENHANCED CURSOR ===== */
+        .cursor-dot{position:fixed;width:8px;height:8px;border-radius:50%;background:var(--cursor-dot);pointer-events:none;z-index:10000;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .3s}
+        .cursor-dot.hovering{width:16px;height:16px;mix-blend-mode:difference}
+        .cursor-ring{position:fixed;width:40px;height:40px;border-radius:50%;border:2px solid var(--cursor-ring);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .15s,height .15s,border-color .3s,opacity .3s;opacity:0}
+        .cursor-ring.visible{opacity:1}
+        .cursor-ring.hovering{width:60px;height:60px;border-color:var(--green)}
+        .cursor-glow{position:fixed;width:600px;height:600px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,var(--cursor-glow) 0%,transparent 70%);transform:translate(-50%,-50%);transition:left .4s cubic-bezier(.23,1,.32,1),top .4s cubic-bezier(.23,1,.32,1)}
+
+        .reveal{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+        .reveal.active{opacity:1;transform:translateY(0)}
+        .reveal-left{opacity:0;transform:translateX(-60px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+        .reveal-left.active{opacity:1;transform:translateX(0)}
+        .reveal-right{opacity:0;transform:translateX(60px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+        .reveal-right.active{opacity:1;transform:translateX(0)}
+        .stagger-children .reveal:nth-child(1){transition-delay:0ms}.stagger-children .reveal:nth-child(2){transition-delay:100ms}.stagger-children .reveal:nth-child(3){transition-delay:200ms}.stagger-children .reveal:nth-child(4){transition-delay:300ms}.stagger-children .reveal:nth-child(5){transition-delay:400ms}.stagger-children .reveal:nth-child(6){transition-delay:500ms}.stagger-children .reveal:nth-child(7){transition-delay:600ms}
+
+        .typing-cursor{display:inline-block;width:3px;height:1em;background:var(--green);margin-left:4px;animation:blink 1s step-end infinite;vertical-align:text-bottom}
+        @keyframes blink{50%{opacity:0}}
+        .gradient-text{background:linear-gradient(135deg,var(--green),#06B6D4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+        .card{background:var(--card);border:1px solid var(--border);border-radius:16px;transition:all .4s cubic-bezier(.16,1,.3,1)}
+        .card:hover{border-color:var(--border-hover);box-shadow:var(--shadow-green);transform:translateY(-3px)}
+        .card-flat{background:var(--card);border:1px solid var(--border);border-radius:16px;transition:all .3s ease}
+        .card-flat:hover{border-color:var(--green);box-shadow:var(--shadow-md)}
+
+        @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+        .float{animation:float 6s ease-in-out infinite}.float-delay{animation:float 6s ease-in-out infinite;animation-delay:-3s}
+        .skill-fill{width:0;transition:width 1.5s cubic-bezier(.16,1,.3,1);border-radius:999px}
+        .skill-fill.active{width:var(--fill-width)}
+        .timeline-line{height:0;transition:height 1.5s cubic-bezier(.16,1,.3,1)}
+        .timeline-line.active{height:100%}
+        .counter-value{font-variant-numeric:tabular-nums}
+
+        .nav-link{position:relative;color:var(--text-secondary);transition:color .2s}
+        .nav-link:hover{color:var(--text)}
+        .nav-link::after{content:'';position:absolute;bottom:-4px;left:50%;width:0;height:2px;background:var(--green);transition:width .3s,left .3s;border-radius:1px}
+        .nav-link.active::after{width:100%;left:0}
+        .tilt-card{transition:transform .15s ease}
+
+        @keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+        .marquee{animation:marquee 35s linear infinite}.marquee:hover{animation-play-state:paused}
+
+        .btn-primary{display:inline-flex;align-items:center;justify-content:center;padding:14px 32px;border-radius:12px;font-weight:600;font-size:.875rem;background:var(--green);color:#fff;border:none;cursor:none;box-shadow:var(--shadow-green);transition:all .3s ease}
+        .btn-primary:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 14px 35px -5px var(--green-glow-strong)}
+        .btn-outline{display:inline-flex;align-items:center;justify-content:center;padding:14px 32px;border-radius:12px;font-weight:600;font-size:.875rem;background:transparent;color:var(--text);border:2px solid var(--border);cursor:none;transition:all .3s ease}
+        .btn-outline:hover{border-color:var(--green);color:var(--green)}
+
+        @keyframes orbit{0%{transform:rotate(0deg) translateX(130px) rotate(0deg)}100%{transform:rotate(360deg) translateX(130px) rotate(-360deg)}}
+        @keyframes orbit-reverse{0%{transform:rotate(0deg) translateX(95px) rotate(0deg)}100%{transform:rotate(-360deg) translateX(95px) rotate(360deg)}}
+        .orbit{animation:orbit 14s linear infinite}.orbit-reverse{animation:orbit-reverse 9s linear infinite}
+
+        .toast{position:fixed;bottom:30px;right:30px;z-index:9998;padding:16px 24px;border-radius:12px;background:var(--toast-bg);border:1px solid var(--toast-border);color:var(--toast-text);backdrop-filter:blur(20px);box-shadow:var(--shadow-xl);transform:translateY(100px);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1)}
+        .toast.show{transform:translateY(0);opacity:1}
+        .mobile-menu{transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1);background:var(--bg)}
+        .mobile-menu.open{transform:translateX(0)}
+        .code-block{background:#0F172A;border-radius:12px;overflow:hidden;border:1px solid #1E293B}
+        .code-header{padding:12px 16px;border-bottom:1px solid #1E293B;display:flex;align-items:center;gap:8px}
+        .code-dot{width:12px;height:12px;border-radius:50%}
+        .tag{padding:6px 14px;font-size:.75rem;font-family:'JetBrains Mono',monospace;border-radius:8px;background:var(--tag-bg);color:var(--tag-text);border:1px solid var(--tag-border);transition:all .2s;cursor:default}
+        .tag:hover{background:var(--tag-hover-bg)}
+        .input-field{width:100%;background:var(--input-bg);border:1.5px solid var(--input-border);border-radius:12px;padding:12px 16px;font-size:.875rem;color:var(--text);transition:all .3s;outline:none;font-family:'Inter',sans-serif;cursor:none}
+        .input-field::placeholder{color:var(--text-tertiary)}
+        .input-field:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green-glow)}
+
+        .theme-switch{width:56px;height:30px;border-radius:15px;background:var(--border);position:relative;cursor:none;transition:background .3s;border:none;padding:0}
+        .theme-switch::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--card);box-shadow:var(--shadow-sm);transition:transform .3s cubic-bezier(.16,1,.3,1)}
+        [data-theme="dark"] .theme-switch{background:var(--green)}
+        [data-theme="dark"] .theme-switch::after{transform:translateX(26px)}
+        .theme-icon{position:absolute;top:50%;transform:translateY(-50%);font-size:14px;transition:opacity .3s;pointer-events:none}
+        .theme-icon-sun{left:7px;color:#F59E0B}.theme-icon-moon{right:7px;color:#F1F5F9}
+        [data-theme="light"] .theme-icon-sun{opacity:1}[data-theme="light"] .theme-icon-moon{opacity:.3}
+        [data-theme="dark"] .theme-icon-sun{opacity:.3}[data-theme="dark"] .theme-icon-moon{opacity:1}
+        .section-divider{height:1px;background:var(--border);flex:1}
+
+        /* WhatsApp FAB */
+        .whatsapp-fab{position:fixed;bottom:28px;left:28px;z-index:9000;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.4);transition:all .3s;cursor:none;animation:wa-pulse 2s ease-in-out infinite}
+        .whatsapp-fab:hover{transform:scale(1.1);box-shadow:0 8px 30px rgba(37,211,102,.5)}
+        @keyframes wa-pulse{0%,100%{box-shadow:0 6px 24px rgba(37,211,102,.4)}50%{box-shadow:0 6px 32px rgba(37,211,102,.6),0 0 0 12px rgba(37,211,102,.1)}}
+        .whatsapp-tooltip{position:absolute;left:72px;top:50%;transform:translateY(-50%);background:var(--card);color:var(--text);padding:8px 16px;border-radius:10px;font-size:.8rem;font-weight:500;white-space:nowrap;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;transform:translateY(-50%) translateX(-8px);border:1px solid var(--border)}
+        .whatsapp-fab:hover .whatsapp-tooltip{opacity:1;transform:translateY(-50%) translateX(0)}
+
+        /* Blog tag filter */
+        .filter-btn{padding:8px 18px;border-radius:10px;font-size:.8rem;font-weight:500;border:1.5px solid var(--border);background:transparent;color:var(--text-secondary);cursor:none;transition:all .2s}
+        .filter-btn:hover,.filter-btn.active{border-color:var(--green);color:var(--green);background:var(--green-light)}
+
+        /* Activity heatmap */
+        .activity-cell{width:12px;height:12px;border-radius:2px;transition:transform .15s}
+        .activity-cell:hover{transform:scale(1.8);z-index:10;position:relative}
+
+        /* Case study metrics */
+        .metric-arrow{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:1.5rem}
+
+        @media(max-width:768px){.cursor-dot,.cursor-ring,.cursor-glow{display:none!important}body{cursor:auto}button,a,.input-field{cursor:auto}.whatsapp-fab{bottom:20px;left:20px;width:52px;height:52px}}
+    </style>
+</head>
+<body class="font-sans overflow-x-hidden">
+
+    <div id="preloader"><div class="text-center"><div class="loader-ring mx-auto mb-4"></div><p style="color:var(--text-tertiary)" class="text-sm font-mono tracking-widest uppercase">Loading Portfolio</p></div></div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <canvas id="particles"></canvas>
+
+    <!-- WhatsApp FAB -->
+    <a href="https://wa.me/1234567890?text=Hi%20Qadir%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect!" target="_blank" rel="noopener" class="whatsapp-fab" id="waFab">
+        <iconify-icon icon="logos:whatsapp-icon" width="30"></iconify-icon>
+        <span class="whatsapp-tooltip">Chat on WhatsApp</span>
+    </a>
+
+    <div class="toast" id="toast"><div class="flex items-center gap-3"><iconify-icon icon="lucide:check-circle" width="20"></iconify-icon><span id="toastMsg" class="text-sm font-medium">Message sent!</span></div></div>
+
+    <!-- NAV -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="flex items-center justify-between h-20">
+                <a href="#hero" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-lg text-white transition-transform duration-300 group-hover:rotate-12" style="background:var(--green);box-shadow:var(--shadow-green)">R</div>
+                    <span class="font-semibold text-lg tracking-tight hidden sm:block" style="color:var(--text)">Qadir<span style="color:var(--green)">.</span></span>
+                </a>
+                <div class="hidden lg:flex items-center gap-8">
+                    <a href="#about" class="nav-link text-sm">About</a>
+                    <a href="#experience" class="nav-link text-sm">Experience</a>
+                    <a href="#skills" class="nav-link text-sm">Skills</a>
+                    <a href="#projects" class="nav-link text-sm">Projects</a>
+                    <a href="#blog" class="nav-link text-sm">Blog</a>
+                    <a href="#case-studies" class="nav-link text-sm">Case Studies</a>
+                    <a href="#contact" class="nav-link text-sm">Contact</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button class="theme-switch" id="themeSwitch" aria-label="Toggle theme"><span class="theme-icon theme-icon-sun"><iconify-icon icon="lucide:sun" width="14"></iconify-icon></span><span class="theme-icon theme-icon-moon"><iconify-icon icon="lucide:moon" width="14"></iconify-icon></span></button>
+                    <a href="#contact" class="hidden md:inline-flex btn-outline text-sm py-2.5 px-5">Let's Talk</a>
+                    <button id="menuBtn" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 rounded-xl" style="background:var(--card);border:1px solid var(--border)"><span class="w-5 h-0.5 transition-all duration-300" id="bar1" style="background:var(--text)"></span><span class="w-5 h-0.5 transition-all duration-300" id="bar2" style="background:var(--text)"></span><span class="w-3 h-0.5 transition-all duration-300 self-end mr-2.5" id="bar3" style="background:var(--text)"></span></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-menu fixed inset-0 z-40 flex flex-col items-center justify-center gap-8" id="mobileMenu">
+        <a href="#about" class="mobile-link text-2xl font-semibold" style="color:var(--text-secondary)">About</a>
+        <a href="#experience" class="mobile-link text-2xl font-semibold" style="color:var(--text-secondary)">Experience</a>
+        <a href="#skills" class="mobile-link text-2xl font-semibold" style="color:var(--text-secondary)">Skills</a>
+        <a href="#projects" class="mobile-link text-2xl font-semibold" style="color:var(--text-secondary)">Projects</a>
+        <a href="#blog" class="mobile-link text-2xl font-semibold" style="color:var(--text-secondary)">Blog</a>
+        <a href="#case-studies" class="mobile-link text-2xl font-semibold" style="color:var(--text-secondary)">Case Studies</a>
+        <a href="#contact" class="mobile-link text-2xl font-semibold" style="color:var(--text-secondary)">Contact</a>
+    </div>
+
+    <!-- HERO -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden" style="background:var(--bg)">
+        <div class="absolute top-1/4 -left-32 w-[550px] h-[550px] rounded-full blur-3xl float" style="background:var(--orb-1)"></div>
+        <div class="absolute bottom-1/4 -right-32 w-[500px] h-[500px] rounded-full blur-3xl float-delay" style="background:var(--orb-2)"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full blur-3xl" style="background:var(--orb-3)"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none hidden lg:block">
+            <div class="orbit"><div class="w-3 h-3 rounded-full" style="background:var(--green);opacity:.3"></div></div>
+            <div class="orbit-reverse"><div class="w-2 h-2 rounded-full" style="background:#06B6D4;opacity:.3"></div></div>
+        </div>
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+            <div class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8" style="background:var(--green-light);border:1px solid var(--tag-border)">
+                <span class="relative flex h-2.5 w-2.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2.5 w-2.5" style="background:var(--green)"></span></span>
+                <span class="text-sm font-mono" style="color:var(--text-secondary)">Available for opportunities</span>
+            </div>
+            <h1 class="reveal text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] mb-6" style="color:var(--text);transition-delay:100ms">Hi, I'm <span class="gradient-text">Qadir</span></h1>
+            <div class="reveal text-xl sm:text-2xl md:text-3xl font-light mb-4" style="color:var(--text-secondary);transition-delay:200ms"><span id="typingText"></span><span class="typing-cursor"></span></div>
+            <p class="reveal text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed" style="color:var(--text-secondary);transition-delay:300ms">Senior Data & Backend Engineer at <span class="font-semibold" style="color:var(--text)">JPMorgan Chase</span>. Crafting high-performance distributed systems and real-time microservices, data pipelines that process <span class="font-medium" style="color:var(--green)">petabytes of data daily</span>.</p>
+            <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4" style="transition-delay:400ms">
+                <a href="#projects" class="btn-primary group"><span class="flex items-center gap-2">View My Work<iconify-icon icon="lucide:arrow-right" width="18" class="group-hover:translate-x-1 transition-transform"></iconify-icon></span></a>
+                <a href="#contact" class="btn-outline"><span class="flex items-center gap-2"><iconify-icon icon="lucide:download" width="18"></iconify-icon>Download Resume</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="relative z-10 py-7 overflow-hidden" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg-alt)">
+        <div class="marquee flex items-center gap-12 whitespace-nowrap">
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:python" width="20"></iconify-icon> Python</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:java" width="20"></iconify-icon> Java</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:apache-kafka" width="20"></iconify-icon> Kafka</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:spark" width="20"></iconify-icon> Spark</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:postgresql" width="20"></iconify-icon> PostgreSQL</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:kubernetes" width="20"></iconify-icon> Kubernetes</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:docker-icon" width="20"></iconify-icon> Docker</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:aws" width="20"></iconify-icon> AWS</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:redis" width="20"></iconify-icon> Redis</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:golang" width="20"></iconify-icon> Go</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:graphql" width="20"></iconify-icon> GraphQL</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:databricks" width="20"></iconify-icon> Databricks</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:snowflake-icon" width="20"></iconify-icon> Snowflake</span><span style="color:var(--border)">•</span>
+            <!-- duplicate -->
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:python" width="20"></iconify-icon> Python</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:java" width="20"></iconify-icon> Java</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:apache-kafka" width="20"></iconify-icon> Kafka</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:spark" width="20"></iconify-icon> Spark</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:postgresql" width="20"></iconify-icon> PostgreSQL</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:kubernetes" width="20"></iconify-icon> Kubernetes</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:docker-icon" width="20"></iconify-icon> Docker</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:aws" width="20"></iconify-icon> AWS</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:redis" width="20"></iconify-icon> Redis</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:golang" width="20"></iconify-icon> Go</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:graphql" width="20"></iconify-icon> GraphQL</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:databricks" width="20"></iconify-icon> Databricks</span><span style="color:var(--border)">•</span>
+            <span style="color:var(--marquee-text)" class="text-sm font-mono flex items-center gap-2"><iconify-icon icon="logos:snowflake-icon" width="20"></iconify-icon> Snowflake</span>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="relative py-24 md:py-32" style="background:var(--bg)">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="reveal flex items-center gap-4 mb-16"><span class="text-xs font-mono uppercase tracking-[0.2em]" style="color:var(--green)">01</span><div class="section-divider"></div><h2 class="text-3xl md:text-4xl font-bold tracking-tight" style="color:var(--text)">About Me</h2><div class="section-divider"></div></div>
+            <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="reveal-left rounded-2xl overflow-hidden p-1" style="box-shadow:var(--shadow-xl);background:var(--card)"><div class="relative aspect-[4/5] rounded-xl overflow-hidden"><img src="https://picsum.photos/seed/Qadir-eng-pro/600/750.jpg" alt="Qadir" class="w-full h-full object-cover hover:scale-105 transition-all duration-700"><div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div><div class="absolute bottom-4 left-4 right-4"><div class="flex items-center gap-3"><div class="w-3 h-3 rounded-full bg-emerald-400"></div><span class="text-sm font-mono text-white/90">Building the future of finance</span></div></div></div></div>
+                    <!-- Activity Heatmap -->
+                    <div class="reveal-left card p-5" style="transition-delay:200ms">
+                        <div class="flex items-center justify-between mb-4"><h4 class="text-sm font-semibold" style="color:var(--text)">Contribution Activity</h4><span class="text-xs font-mono" style="color:var(--text-tertiary)">Last 16 weeks</span></div>
+                        <div class="flex gap-[3px] flex-wrap" id="activityHeatmap"></div>
+                    </div>
+                </div>
+                <div class="lg:col-span-3 space-y-8">
+                    <div class="reveal-right space-y-6">
+                        <p class="text-lg leading-relaxed" style="color:var(--text)">With <span class="font-semibold">8+ years</span> of experience in software engineering, I specialize in designing and building <span class="font-medium" style="color:var(--green)">distributed data systems</span> and <span class="font-medium" style="color:#06B6D4">high-throughput backend services</span> at enterprise scale.</p>
+                        <p class="leading-relaxed" style="color:var(--text-secondary)">At JPMorgan Chase, I lead the architecture and development of real-time data pipelines processing billions of financial events daily, powering critical risk analytics, trading systems, and regulatory reporting infrastructure.</p>
+                        <p class="leading-relaxed" style="color:var(--text-secondary)">I'm passionate about system design, data engineering, and building resilient architectures. When I'm not coding, you'll find me writing technical blogs, contributing to open-source, mentoring engineers, or diving deep into distributed systems research.</p>
+                    </div>
+                    <div class="reveal-right grid grid-cols-2 sm:grid-cols-4 gap-4 stagger-children" style="transition-delay:200ms">
+                        <div class="reveal card-flat p-5 text-center"><div class="text-3xl md:text-4xl font-bold gradient-text counter-value" data-target="8">0</div><div class="text-xs font-mono uppercase tracking-wider mt-1" style="color:var(--text-tertiary)">Years Exp</div></div>
+                        <div class="reveal card-flat p-5 text-center"><div class="text-3xl md:text-4xl font-bold gradient-text counter-value" data-target="50">0</div><div class="text-xs font-mono uppercase tracking-wider mt-1" style="color:var(--text-tertiary)">Projects</div></div>
+                        <div class="reveal card-flat p-5 text-center"><div class="text-3xl md:text-4xl font-bold gradient-text counter-value" data-target="15">0</div><div class="text-xs font-mono uppercase tracking-wider mt-1" style="color:var(--text-tertiary)">Team Size</div></div>
+                        <div class="reveal card-flat p-5 text-center"><div class="text-3xl md:text-4xl font-bold gradient-text counter-value" data-target="3">0</div><div class="text-xs font-mono uppercase tracking-wider mt-1" style="color:var(--text-tertiary)">B+ Events/Day</div></div>
+                    </div>
+                    <div class="reveal-right grid sm:grid-cols-2 gap-4" style="transition-delay:300ms">
+                        <div class="card-flat p-5 flex items-start gap-4"><div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:var(--green-light)"><iconify-icon icon="lucide:map-pin" width="20" style="color:var(--green)"></iconify-icon></div><div><div class="text-sm font-semibold" style="color:var(--text)">Location</div><div class="text-sm" style="color:var(--text-secondary)">New York, NY</div></div></div>
+                        <div class="card-flat p-5 flex items-start gap-4"><div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(6,182,212,.08)"><iconify-icon icon="lucide:graduation-cap" width="20" style="color:#06B6D4"></iconify-icon></div><div><div class="text-sm font-semibold" style="color:var(--text)">Education</div><div class="text-sm" style="color:var(--text-secondary)">MS CS, Columbia University</div></div></div>
+                        <div class="card-flat p-5 flex items-start gap-4"><div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(245,158,11,.08)"><iconify-icon icon="lucide:languages" width="20" style="color:#F59E0B"></iconify-icon></div><div><div class="text-sm font-semibold" style="color:var(--text)">Languages</div><div class="text-sm" style="color:var(--text-secondary)">English, Hindi, Tamil</div></div></div>
+                        <div class="card-flat p-5 flex items-start gap-4"><div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background:rgba(244,63,94,.08)"><iconify-icon icon="lucide:pen-tool" width="20" style="color:#F43F5E"></iconify-icon></div><div><div class="text-sm font-semibold" style="color:var(--text)">Publications</div><div class="text-sm" style="color:var(--text-secondary)">5 papers, 1 patent</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="relative py-24 md:py-32" style="background:var(--bg-alt)">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="reveal flex items-center gap-4 mb-16"><span class="text-xs font-mono uppercase tracking-[0.2em]" style="color:var(--green)">02</span><div class="section-divider"></div><h2 class="text-3xl md:text-4xl font-bold tracking-tight" style="color:var(--text)">Experience</h2><div class="section-divider"></div></div>
+            <div class="relative max-w-4xl mx-auto">
+                <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-px" style="background:var(--timeline-track)"><div class="timeline-line w-full" style="background:linear-gradient(to bottom,var(--green),#06B6D4)" id="timelineLine"></div></div>
+                <div class="reveal relative flex flex-col md:flex-row md:justify-between mb-16 group"><div class="md:w-1/2 md:pr-12 md:text-right pl-8 md:pl-0"><span class="text-xs font-mono uppercase tracking-wider font-medium" style="color:var(--green)">2021 — Present</span><h3 class="text-xl font-bold mt-2" style="color:var(--text)">Senior Data & Backend Engineer</h3><div class="flex items-center gap-2 mt-1 md:justify-end"><iconify-icon icon="logos:jpmorgan" width="20"></iconify-icon><span class="font-medium" style="color:var(--text-secondary)">JPMorgan Chase</span></div><p class="text-sm mt-3 leading-relaxed" style="color:var(--text-secondary)">Lead architect for real-time data pipelines processing 3B+ events/day. Designed event-driven microservices for risk analytics. Reduced data latency from hours to seconds. Manage 15 engineers.</p><div class="flex flex-wrap gap-2 mt-4 md:justify-end"><span class="tag">Kafka</span><span class="tag">Flink</span><span class="tag">Java</span><span class="tag">K8s</span><span class="tag">Databricks</span></div></div><div class="absolute left-0 md:left-1/2 top-1 w-3.5 h-3.5 rounded-full -translate-x-[6px] md:-translate-x-[7px]" style="background:var(--green);box-shadow:0 0 0 4px var(--bg-alt)"><div class="absolute inset-0 rounded-full animate-ping" style="background:var(--green);opacity:.2"></div></div><div class="md:w-1/2 md:pl-12 hidden md:block"></div></div>
+                <div class="reveal relative flex flex-col md:flex-row md:justify-between mb-16 group" style="transition-delay:150ms"><div class="md:w-1/2 md:pr-12 hidden md:block"></div><div class="absolute left-0 md:left-1/2 top-1 w-3.5 h-3.5 rounded-full -translate-x-[6px] md:-translate-x-[7px]" style="background:#06B6D4;box-shadow:0 0 0 4px var(--bg-alt)"></div><div class="md:w-1/2 md:pl-12 pl-8"><span class="text-xs font-mono uppercase tracking-wider font-medium" style="color:#06B6D4">2018 — 2021</span><h3 class="text-xl font-bold mt-2" style="color:var(--text)">Backend Engineer</h3><div class="flex items-center gap-2 mt-1"><iconify-icon icon="logos:amazon-aws" width="20"></iconify-icon><span class="font-medium" style="color:var(--text-secondary)">Amazon Web Services</span></div><p class="text-sm mt-3 leading-relaxed" style="color:var(--text-secondary)">Built core services for DynamoDB handling millions of req/sec. Implemented auto-scaling reducing costs by 40%.</p><div class="flex flex-wrap gap-2 mt-4"><span class="tag">Go</span><span class="tag">Python</span><span class="tag">DynamoDB</span><span class="tag">Lambda</span></div></div></div>
+                <div class="reveal relative flex flex-col md:flex-row md:justify-between group" style="transition-delay:300ms"><div class="md:w-1/2 md:pr-12 md:text-right pl-8 md:pl-0"><span class="text-xs font-mono uppercase tracking-wider font-medium" style="color:#F59E0B">2016 — 2018</span><h3 class="text-xl font-bold mt-2" style="color:var(--text)">Software Engineer</h3><div class="flex items-center gap-2 mt-1 md:justify-end"><iconify-icon icon="logos:google" width="20"></iconify-icon><span class="font-medium" style="color:var(--text-secondary)">Google</span></div><p class="text-sm mt-3 leading-relaxed" style="color:var(--text-secondary)">Data Infrastructure team. Built internal ETL frameworks. Optimized MapReduce jobs achieving 60% improvement.</p><div class="flex flex-wrap gap-2 mt-4 md:justify-end"><span class="tag">Java</span><span class="tag">BigQuery</span><span class="tag">Dataflow</span><span class="tag">C++</span></div></div><div class="absolute left-0 md:left-1/2 top-1 w-3.5 h-3.5 rounded-full -translate-x-[6px] md:-translate-x-[7px]" style="background:#F59E0B;box-shadow:0 0 0 4px var(--bg-alt)"></div><div class="md:w-1/2 md:pl-12 hidden md:block"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="relative py-24 md:py-32" style="background:var(--bg)">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="reveal flex items-center gap-4 mb-16"><span class="text-xs font-mono uppercase tracking-[0.2em]" style="color:var(--green)">03</span><div class="section-divider"></div><h2 class="text-3xl md:text-4xl font-bold tracking-tight" style="color:var(--text)">Skills & Expertise</h2><div class="section-divider"></div></div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+                <div class="reveal card p-7"><div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:var(--green-light)"><iconify-icon icon="lucide:code-2" width="20" style="color:var(--green)"></iconify-icon></div><h3 class="text-lg font-semibold" style="color:var(--text)">Languages</h3></div><div class="space-y-4"><div><div class="flex justify-between text-sm mb-1.5"><span style="color:var(--text)">Python</span><span style="color:var(--text-tertiary)" class="font-mono">95%</span></div><div class="h-2 rounded-full overflow-hidden" style="background:var(--skill-track)"><div class="skill-fill h-full rounded-full" style="--fill-width:95%;background:var(--green)"></div></div></div><div><div class="flex justify-between text-sm mb-1.5"><span style="color:var(--text)">Java</span><span style="color:var(--text-tertiary)" class="font-mono">92%</span></div><div class="h-2 rounded-full overflow-hidden" style="background:var(--skill-track)"><div class="skill-fill h-full rounded-full" style="--fill-width:92%;background:#06B6D4"></div></div></div><div><div class="flex justify-between text-sm mb-1.5"><span style="color:var(--text)">Go</span><span style="color:var(--text-tertiary)" class="font-mono">85%</span></div><div class="h-2 rounded-full overflow-hidden" style="background:var(--skill-track)"><div class="skill-fill h-full rounded-full" style="--fill-width:85%;background:#F59E0B"></div></div></div><div><div class="flex justify-between text-sm mb-1.5"><span style="color:var(--text)">SQL / Scala</span><span style="color:var(--text-tertiary)" class="font-mono">90%</span></div><div class="h-2 rounded-full overflow-hidden" style="background:var(--skill-track)"><div class="skill-fill h-full rounded-full" style="--fill-width:90%;background:#8B5CF6"></div></div></div></div></div>
+                <div class="reveal card p-7"><div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:rgba(6,182,212,.08)"><iconify-icon icon="lucide:database" width="20" style="color:#06B6D4"></iconify-icon></div><h3 class="text-lg font-semibold" style="color:var(--text)">Data Engineering</h3></div><div class="space-y-4"><div><div class="flex justify-between text-sm mb-1.5"><span style="color:var(--text)">Apache Kafka</span><span style="color:var(--text-tertiary)" class="font-mono">96%</span></div><div class="h-2 rounded-full overflow-hidden" style="background:var(--skill-track)"><div class="skill-fill h-full rounded-full" style="--fill-width:96%;background:#06B6D4"></div></div></div><div><div class="flex justify-between text-sm mb-1.5"><span style="color:var(--text)">Spark / Databricks</span><span style="color:var(--text-tertiary)" class="font-mono">92%</span></div><div class="h-2 rounded-full overflow-hidden" style="background:var(--skill-track)"><div class="skill-fill h-full rounded-full" style="--fill-width:92%;background:var(--green)"></div></div></div><div><div class="flex justify-between text-sm mb-1.5"><span style="color:var(--text)">Flink / Snowflake</span><span style="color:var(--text-tertiary)" class="font-mono">85%</span></div><div class="h-2 rounded-full overflow-hidden" style="background:var(--skill-track)"><div class="skill-fill h-full rounded-full" style="--fill-width:85%;background:#F59E0B"></div></div></div><div><div class="flex justify-between text-sm mb-1.5"><span style="color:var(--text)">Airflow / dbt</span><span style="color:var(--text-tertiary)" class="font-mono">88%</span></div><div class="h-2 rounded-full overflow-hidden" style="background:var(--skill-track)"><div class="skill-fill h-full rounded-full" style="--fill-width:88%;background:#8B5CF6"></div></div></div></div></div>
+                <div class="reveal card p-7"><div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:rgba(245,158,11,.08)"><iconify-icon icon="lucide:server" width="20" style="color:#F59E0B"></iconify-icon></div><h3 class="text-lg font-semibold" style="color:var(--text)">Backend & Cloud</h3></div><div class="space-y-4"><div><div class="flex justify-between text-sm mb-1.5"><span style="color:var(--text)">Spring Boot / gRPC</span><span style="color:var(--text-tertiary)" class="font-mono">94%</span></div><div class="h-2 rounded-full overflow-hidden" style="background:var(--skill-track)"><div class="skill-fill h-full rounded-full" style="--fill-width:94%;background:#F59E0B"></div></div></div><div><div class="flex justify-between text-sm mb-1.5"><span style="color:var(--text)">Kubernetes / Docker</span><span style="color:var(--text-tertiary)" class="font-mono">95%</span></div><div class="h-2 rounded-full overflow-hidden" style="background:var(--skill-track)"><div class="skill-fill h-full rounded-full" style="--fill-width:95%;background:#06B6D4"></div></div></div><div><div class="flex justify-between text-sm mb-1.5"><span style="color:var(--text)">AWS / GCP / Azure</span><span style="color:var(--text-tertiary)" class="font-mono">93%</span></div><div class="h-2 rounded-full overflow-hidden" style="background:var(--skill-track)"><div class="skill-fill h-full rounded-full" style="--fill-width:93%;background:var(--green)"></div></div></div><div><div class="flex justify-between text-sm mb-1.5"><span style="color:var(--text)">Terraform / Pulumi</span><span style="color:var(--text-tertiary)" class="font-mono">88%</span></div><div class="h-2 rounded-full overflow-hidden" style="background:var(--skill-track)"><div class="skill-fill h-full rounded-full" style="--fill-width:88%;background:#8B5CF6"></div></div></div></div></div>
+                <div class="reveal card p-7"><div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:rgba(139,92,246,.08)"><iconify-icon icon="lucide:hard-drive" width="20" style="color:#8B5CF6"></iconify-icon></div><h3 class="text-lg font-semibold" style="color:var(--text)">Databases</h3></div><div class="flex flex-wrap gap-2"><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span><span class="tag">Cassandra</span><span class="tag">Snowflake</span><span class="tag">Elasticsearch</span><span class="tag">ClickHouse</span><span class="tag">Neo4j</span><span class="tag">DynamoDB</span><span class="tag">Oracle</span></div></div>
+                <div class="reveal card p-7"><div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:rgba(244,63,94,.08)"><iconify-icon icon="lucide:shield-check" width="20" style="color:#F43F5E"></iconify-icon></div><h3 class="text-lg font-semibold" style="color:var(--text)">Practices</h3></div><div class="flex flex-wrap gap-2"><span class="tag">System Design</span><span class="tag">CI/CD</span><span class="tag">TDD</span><span class="tag">Event Sourcing</span><span class="tag">CQRS</span><span class="tag">SRE</span><span class="tag">GraphQL</span><span class="tag">OpenTelemetry</span></div></div>
+                <div class="reveal card p-7"><div class="flex items-center gap-3 mb-6"><div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:rgba(99,102,241,.08)"><iconify-icon icon="lucide:wrench" width="20" style="color:#6366F1"></iconify-icon></div><h3 class="text-lg font-semibold" style="color:var(--text)">Tools & Observability</h3></div><div class="flex flex-wrap gap-2"><span class="tag">Grafana</span><span class="tag">Prometheus</span><span class="tag">Datadog</span><span class="tag">Jaeger</span><span class="tag">ArgoCD</span><span class="tag">GitHub Actions</span><span class="tag">Jenkins</span><span class="tag">Git</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="relative py-24 md:py-32" style="background:var(--bg-alt)">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="reveal flex items-center gap-4 mb-6"><span class="text-xs font-mono uppercase tracking-[0.2em]" style="color:var(--green)">04</span><div class="section-divider"></div><h2 class="text-3xl md:text-4xl font-bold tracking-tight" style="color:var(--text)">Featured Projects</h2><div class="section-divider"></div></div>
+            <p class="reveal text-center max-w-2xl mx-auto mb-16" style="color:var(--text-secondary)">A selection of impactful projects I've designed, built, and shipped at scale.</p>
+            <div class="grid md:grid-cols-2 gap-6 stagger-children">
+                <div class="reveal tilt-card card overflow-hidden group" onmousemove="tiltCard(event,this)" onmouseleave="resetTilt(this)"><div class="relative h-52 overflow-hidden"><img src="https://picsum.photos/seed/rt-pipeline-green/800/400.jpg" alt="Pipeline" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"><div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div><div class="absolute top-4 right-4 flex gap-2"><span class="px-2.5 py-1 text-xs font-mono rounded-md bg-emerald-500 text-white">Production</span><span class="px-2.5 py-1 text-xs font-mono rounded-md text-white" style="background:var(--green)">Lead</span></div></div><div class="p-7"><h3 class="text-xl font-bold mb-2 group-hover:text-emerald-600 transition-colors" style="color:var(--text)">Real-Time Risk Analytics Pipeline</h3><p class="text-sm leading-relaxed mb-5" style="color:var(--text-secondary)">Event-driven architecture processing 3B+ financial events/day with sub-second P99 latency and exactly-once semantics.</p><div class="flex flex-wrap gap-2 mb-5"><span class="text-xs font-mono" style="color:var(--text-tertiary)">Kafka</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">Flink</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">Java</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">Redis</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">K8s</span></div><div class="flex items-center gap-4 text-sm"><span class="flex items-center gap-1.5" style="color:var(--text-secondary)"><iconify-icon icon="lucide:zap" width="14" style="color:#F59E0B"></iconify-icon>&lt; 200ms P99</span><span class="flex items-center gap-1.5" style="color:var(--text-secondary)"><iconify-icon icon="lucide:activity" width="14" style="color:var(--green)"></iconify-icon>99.99% uptime</span></div></div></div>
+                <div class="reveal tilt-card card overflow-hidden group" onmousemove="tiltCard(event,this)" onmouseleave="resetTilt(this)"><div class="relative h-52 overflow-hidden"><img src="https://picsum.photos/seed/microservice-green/800/400.jpg" alt="Microservices" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"><div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div><div class="absolute top-4 right-4"><span class="px-2.5 py-1 text-xs font-mono rounded-md bg-emerald-500 text-white">Production</span></div></div><div class="p-7"><h3 class="text-xl font-bold mb-2 group-hover:text-cyan-600 transition-colors" style="color:var(--text)">Distributed Microservices Platform</h3><p class="text-sm leading-relaxed mb-5" style="color:var(--text-secondary)">Service mesh managing 200+ microservices with canary deployments and distributed tracing across multi-region.</p><div class="flex flex-wrap gap-2 mb-5"><span class="text-xs font-mono" style="color:var(--text-tertiary)">Go</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">Istio</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">gRPC</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">AWS</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">Terraform</span></div><div class="flex items-center gap-4 text-sm"><span class="flex items-center gap-1.5" style="color:var(--text-secondary)"><iconify-icon icon="lucide:boxes" width="14" style="color:#8B5CF6"></iconify-icon>200+ services</span><span class="flex items-center gap-1.5" style="color:var(--text-secondary)"><iconify-icon icon="lucide:globe" width="14" style="color:#06B6D4"></iconify-icon>Multi-region</span></div></div></div>
+                <div class="reveal tilt-card card overflow-hidden group" onmousemove="tiltCard(event,this)" onmouseleave="resetTilt(this)"><div class="relative h-52 overflow-hidden"><img src="https://picsum.photos/seed/lakehouse-green/800/400.jpg" alt="Lakehouse" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"><div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div><div class="absolute top-4 right-4 flex gap-2"><span class="px-2.5 py-1 text-xs font-mono rounded-md bg-emerald-500 text-white">Production</span><span class="px-2.5 py-1 text-xs font-mono rounded-md bg-amber-500 text-white">Award</span></div></div><div class="p-7"><h3 class="text-xl font-bold mb-2 group-hover:text-emerald-600 transition-colors" style="color:var(--text)">Enterprise Data Lakehouse</h3><p class="text-sm leading-relaxed mb-5" style="color:var(--text-secondary)">Unified lakehouse on Databricks + Snowflake serving 500+ analysts. ACID transactions on petabyte-scale. JPM Tech Innovation Award.</p><div class="flex flex-wrap gap-2 mb-5"><span class="text-xs font-mono" style="color:var(--text-tertiary)">Spark</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">Iceberg</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">Databricks</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">Snowflake</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">dbt</span></div><div class="flex items-center gap-4 text-sm"><span class="flex items-center gap-1.5" style="color:var(--text-secondary)"><iconify-icon icon="lucide:database" width="14" style="color:var(--green)"></iconify-icon>2.5 PB</span><span class="flex items-center gap-1.5" style="color:var(--text-secondary)"><iconify-icon icon="lucide:users" width="14" style="color:#F59E0B"></iconify-icon>500+ users</span></div></div></div>
+                <div class="reveal tilt-card card overflow-hidden group" onmousemove="tiltCard(event,this)" onmouseleave="resetTilt(this)"><div class="relative h-52 overflow-hidden"><img src="https://picsum.photos/seed/observability-green/800/400.jpg" alt="Observability" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"><div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div><div class="absolute top-4 right-4"><span class="px-2.5 py-1 text-xs font-mono rounded-md bg-blue-500 text-white">Open Source</span></div></div><div class="p-7"><h3 class="text-xl font-bold mb-2 group-hover:text-amber-600 transition-colors" style="color:var(--text)">Observability & Alerting Framework</h3><p class="text-sm leading-relaxed mb-5" style="color:var(--text-secondary)">ML-powered anomaly detection. 10K+ GitHub stars. Reduced false alarms by 85% across 300+ services.</p><div class="flex flex-wrap gap-2 mb-5"><span class="text-xs font-mono" style="color:var(--text-tertiary)">Python</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">OpenTelemetry</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">Grafana</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">ML</span><span style="color:var(--border)">·</span><span class="text-xs font-mono" style="color:var(--text-tertiary)">Go</span></div><div class="flex items-center gap-4 text-sm"><span class="flex items-center gap-1.5" style="color:var(--text-secondary)"><iconify-icon icon="lucide:star" width="14" style="color:#F59E0B"></iconify-icon>10K+ stars</span><span class="flex items-center gap-1.5" style="color:var(--text-secondary)"><iconify-icon icon="lucide:git-fork" width="14" style="color:#3B82F6"></iconify-icon>2.1K forks</span></div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG -->
+    <section id="blog" class="relative py-24 md:py-32" style="background:var(--bg)">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="reveal flex items-center gap-4 mb-6"><span class="text-xs font-mono uppercase tracking-[0.2em]" style="color:var(--green)">05</span><div class="section-divider"></div><h2 class="text-3xl md:text-4xl font-bold tracking-tight" style="color:var(--text)">Blog & Publications</h2><div class="section-divider"></div></div>
+            <p class="reveal text-center max-w-2xl mx-auto mb-8" style="color:var(--text-secondary)">Thoughts on distributed systems, data engineering, and building at scale.</p>
+            <div class="reveal flex flex-wrap justify-center gap-2 mb-12" id="blogFilters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="distributed-systems">Distributed Systems</button>
+                <button class="filter-btn" data-filter="data-engineering">Data Engineering</button>
+                <button class="filter-btn" data-filter="career">Career</button>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children" id="blogGrid">
+                <article class="reveal blog-card card overflow-hidden" data-tags="distributed-systems"><div class="relative h-44 overflow-hidden"><img src="https://picsum.photos/seed/blog-kafka-scale/600/350.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"></div><div class="p-6"><div class="flex items-center gap-3 mb-3"><span class="text-xs font-mono px-2 py-1 rounded-md" style="background:var(--green-light);color:var(--green)">Distributed Systems</span><span class="text-xs" style="color:var(--text-tertiary)">Jan 15, 2025</span></div><h3 class="text-lg font-bold mb-2" style="color:var(--text)">Processing 3B Events/Day: Lessons from Financial Services</h3><p class="text-sm mb-4 leading-relaxed" style="color:var(--text-secondary)">A deep dive into how we architected Kafka + Flink pipelines at JPMorgan to handle extreme throughput with exactly-once guarantees.</p><div class="flex items-center justify-between"><span class="text-xs font-mono" style="color:var(--text-tertiary)">12 min read</span><span class="text-sm font-medium" style="color:var(--green)">Read →</span></div></div></article>
+                <article class="reveal blog-card card overflow-hidden" data-tags="data-engineering"><div class="relative h-44 overflow-hidden"><img src="https://picsum.photos/seed/blog-lakehouse-iceberg/600/350.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"></div><div class="p-6"><div class="flex items-center gap-3 mb-3"><span class="text-xs font-mono px-2 py-1 rounded-md" style="background:rgba(6,182,212,.08);color:#06B6D4">Data Engineering</span><span class="text-xs" style="color:var(--text-tertiary)">Dec 3, 2024</span></div><h3 class="text-lg font-bold mb-2" style="color:var(--text)">Why We Chose Iceberg Over Delta for Our Petabyte-Scale Lakehouse</h3><p class="text-sm mb-4 leading-relaxed" style="color:var(--text-secondary)">An honest comparison of Apache Iceberg vs Delta Lake based on our real-world migration of 2.5PB of financial data.</p><div class="flex items-center justify-between"><span class="text-xs font-mono" style="color:var(--text-tertiary)">9 min read</span><span class="text-sm font-medium" style="color:var(--green)">Read →</span></div></div></article>
+                <article class="reveal blog-card card overflow-hidden" data-tags="distributed-systems"><div class="relative h-44 overflow-hidden"><img src="https://picsum.photos/seed/blog-exactly-once/600/350.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"></div><div class="p-6"><div class="flex items-center gap-3 mb-3"><span class="text-xs font-mono px-2 py-1 rounded-md" style="background:var(--green-light);color:var(--green)">Distributed Systems</span><span class="text-xs" style="color:var(--text-tertiary)">Oct 20, 2024</span></div><h3 class="text-lg font-bold mb-2" style="color:var(--text)">Exactly-Once Semantics in Kafka: The Complete Practical Guide</h3><p class="text-sm mb-4 leading-relaxed" style="color:var(--text-secondary)">Everything I learned about implementing exactly-once processing in production, including the pitfalls that aren't in the docs.</p><div class="flex items-center justify-between"><span class="text-xs font-mono" style="color:var(--text-tertiary)">15 min read</span><span class="text-sm font-medium" style="color:var(--green)">Read →</span></div></div></article>
+                <article class="reveal blog-card card overflow-hidden" data-tags="career"><div class="relative h-44 overflow-hidden"><img src="https://picsum.photos/seed/blog-staff-eng/600/350.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"></div><div class="p-6"><div class="flex items-center gap-3 mb-3"><span class="text-xs font-mono px-2 py-1 rounded-md" style="background:rgba(245,158,11,.08);color:#F59E0B">Career</span><span class="text-xs" style="color:var(--text-tertiary)">Sep 8, 2024</span></div><h3 class="text-lg font-bold mb-2" style="color:var(--text)">From IC to Staff: What Nobody Tells You About the Transition</h3><p class="text-sm mb-4 leading-relaxed" style="color:var(--text-secondary)">My journey from Senior to Staff Engineer at JPMorgan — the skills gaps, the mindset shift, and what I'd do differently.</p><div class="flex items-center justify-between"><span class="text-xs font-mono" style="color:var(--text-tertiary)">8 min read</span><span class="text-sm font-medium" style="color:var(--green)">Read →</span></div></div></article>
+                <article class="reveal blog-card card overflow-hidden" data-tags="data-engineering"><div class="relative h-44 overflow-hidden"><img src="https://picsum.photos/seed/blog-clickhouse-realtime/600/350.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"></div><div class="p-6"><div class="flex items-center gap-3 mb-3"><span class="text-xs font-mono px-2 py-1 rounded-md" style="background:rgba(6,182,212,.08);color:#06B6D4">Data Engineering</span><span class="text-xs" style="color:var(--text-tertiary)">Aug 1, 2024</span></div><h3 class="text-lg font-bold mb-2" style="color:var(--text)">ClickHouse vs Elasticsearch for Real-Time Analytics: A Benchmark</h3><p class="text-sm mb-4 leading-relaxed" style="color:var(--text-secondary)">We benchmarked both on 100M rows of financial trade data. The results surprised everyone on the team.</p><div class="flex items-center justify-between"><span class="text-xs font-mono" style="color:var(--text-tertiary)">11 min read</span><span class="text-sm font-medium" style="color:var(--green)">Read →</span></div></div></article>
+                <article class="reveal blog-card card overflow-hidden" data-tags="career"><div class="relative h-44 overflow-hidden"><img src="https://picsum.photos/seed/blog-oss-maintenance/600/350.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"></div><div class="p-6"><div class="flex items-center gap-3 mb-3"><span class="text-xs font-mono px-2 py-1 rounded-md" style="background:rgba(245,158,11,.08);color:#F59E0B">Career</span><span class="text-xs" style="color:var(--text-tertiary)">Jun 15, 2024</span></div><h3 class="text-lg font-bold mb-2" style="color:var(--text)">The Hidden Cost of Maintaining an Open Source Project with 10K Stars</h3><p class="text-sm mb-4 leading-relaxed" style="color:var(--text-secondary)">What they don't tell you about managing a popular OSS project: issues, PRs, burnout, and how I learned to set boundaries.</p><div class="flex items-center justify-between"><span class="text-xs font-mono" style="color:var(--text-tertiary)">7 min read</span><span class="text-sm font-medium" style="color:var(--green)">Read →</span></div></div></article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section id="case-studies" class="relative py-24 md:py-32" style="background:var(--bg-alt)">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="reveal flex items-center gap-4 mb-16"><span class="text-xs font-mono uppercase tracking-[0.2em]" style="color:var(--green)">06</span><div class="section-divider"></div><h2 class="text-3xl md:text-4xl font-bold tracking-tight" style="color:var(--text)">Case Studies</h2><div class="section-divider"></div></div>
+            <div class="space-y-8 stagger-children">
+                <div class="reveal card p-8 md:p-10">
+                    <div class="flex flex-wrap items-center gap-3 mb-6"><span class="px-3 py-1 text-xs font-mono rounded-full font-medium text-white" style="background:var(--green)">JPMorgan Chase</span><span class="px-3 py-1 text-xs font-mono rounded-full" style="background:var(--tag-bg);color:var(--tag-text);border:1px solid var(--tag-border)">Risk Analytics</span><span class="px-3 py-1 text-xs font-mono rounded-full" style="background:var(--tag-bg);color:var(--tag-text);border:1px solid var(--tag-border)">Real-Time</span></div>
+                    <h3 class="text-2xl font-bold mb-4" style="color:var(--text)">Reducing Risk Calculation Latency from 4 Hours to Under 200ms</h3>
+                    <p class="leading-relaxed mb-8" style="color:var(--text-secondary)">The risk analytics team was running batch jobs every 4 hours to calculate VaR and stress tests across the firm's trading portfolio. This created unacceptable gaps in risk visibility. We redesigned the entire pipeline as a real-time stream processing system.</p>
+                    <div class="grid sm:grid-cols-4 gap-6 mb-8">
+                        <div><div class="metric-arrow" style="color:var(--green)"><iconify-icon icon="lucide:arrow-down" width="20"></iconify-icon>99.99%</div><p class="text-sm mt-1" style="color:var(--text-tertiary)">Latency reduction</p></div>
+                        <div><div class="metric-arrow" style="color:#06B6D4">3B+</div><p class="text-sm mt-1" style="color:var(--text-tertiary)">Events processed daily</p></div>
+                        <div><div class="metric-arrow" style="color:#F59E0B">$0</div><p class="text-sm mt-1" style="color:var(--text-tertiary)">Data loss incidents</p></div>
+                        <div><div class="metric-arrow" style="color:#8B5CF6">40%</div><p class="text-sm mt-1" style="color:var(--text-tertiary)">Infra cost savings</p></div>
+                    </div>
+                    <div class="flex flex-wrap gap-2"><span class="tag">Kafka</span><span class="tag">Flink</span><span class="tag">Java</span><span class="tag">Redis</span><span class="tag">Kubernetes</span><span class="tag">Grafana</span></div>
+                </div>
+                <div class="reveal card p-8 md:p-10">
+                    <div class="flex flex-wrap items-center gap-3 mb-6"><span class="px-3 py-1 text-xs font-mono rounded-full font-medium text-white" style="background:#06B6D4">AWS</span><span class="px-3 py-1 text-xs font-mono rounded-full" style="background:var(--tag-bg);color:var(--tag-text);border:1px solid var(--tag-border)">DynamoDB</span><span class="px-3 py-1 text-xs font-mono rounded-full" style="background:var(--tag-bg);color:var(--tag-text);border:1px solid var(--tag-border)">Auto-Scaling</span></div>
+                    <h3 class="text-2xl font-bold mb-4" style="color:var(--text)">Optimizing DynamoDB Costs by 40% Without Sacrificing Performance</h3>
+                    <p class="leading-relaxed mb-8" style="color:var(--text-secondary)">DynamoDB costs were growing unsustainably with traffic. Through intelligent partitioning, adaptive capacity mode, and read-replica optimization, we cut costs dramatically while maintaining sub-10ms P99 reads.</p>
+                    <div class="grid sm:grid-cols-4 gap-6 mb-8">
+                        <div><div class="metric-arrow" style="color:var(--green)">$2.1M</div><p class="text-sm mt-1" style="color:var(--text-tertiary)">Annual savings</p></div>
+                        <div><div class="metric-arrow" style="color:#06B6D4">8ms</div><p class="text-sm mt-1" style="color:var(--text-tertiary)">P99 read latency</p></div>
+                        <div><div class="metric-arrow" style="color:#F59E0B">99.999%</div><p class="text-sm mt-1" style="color:var(--text-tertiary)">Availability</p></div>
+                        <div><div class="metric-arrow" style="color:#8B5CF6">3x</div><p class="text-sm mt-1" style="color:var(--text-tertiary)">Throughput increase</p></div>
+                    </div>
+                    <div class="flex flex-wrap gap-2"><span class="tag">Go</span><span class="tag">DynamoDB</span><span class="tag">CloudWatch</span><span class="tag">Terraform</span><span class="tag">Lambda</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="relative py-24 md:py-32" style="background:var(--bg)">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="reveal flex items-center gap-4 mb-16"><span class="text-xs font-mono uppercase tracking-[0.2em]" style="color:var(--green)">07</span><div class="section-divider"></div><h2 class="text-3xl md:text-4xl font-bold tracking-tight" style="color:var(--text)">Achievements</h2><div class="section-divider"></div></div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-children">
+                <div class="reveal card p-7"><div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(245,158,11,.08)"><iconify-icon icon="lucide:trophy" width="24" style="color:#F59E0B"></iconify-icon></div><h3 class="text-lg font-semibold mb-2" style="color:var(--text)">JPM Tech Innovation Award</h3><p class="text-sm leading-relaxed" style="color:var(--text-secondary)">Enterprise data lakehouse that transformed analytics across the firm.</p><span class="text-xs font-mono mt-3 block" style="color:var(--text-tertiary)">2023</span></div>
+                <div class="reveal card p-7"><div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:var(--green-light)"><iconify-icon icon="lucide:award" width="24" style="color:var(--green)"></iconify-icon></div><h3 class="text-lg font-semibold mb-2" style="color:var(--text)">AWS Solutions Architect Pro</h3><p class="text-sm leading-relaxed" style="color:var(--text-secondary)">Professional certification in distributed systems on AWS.</p><span class="text-xs font-mono mt-3 block" style="color:var(--text-tertiary)">2022</span></div>
+                <div class="reveal card p-7"><div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(6,182,212,.08)"><iconify-icon icon="lucide:mic" width="24" style="color:#06B6D4"></iconify-icon></div><h3 class="text-lg font-semibold mb-2" style="color:var(--text)">Kafka Summit Speaker</h3><p class="text-sm leading-relaxed" style="color:var(--text-secondary)">"Processing 3B Events/Day: Lessons from Financial Services."</p><span class="text-xs font-mono mt-3 block" style="color:var(--text-tertiary)">2023</span></div>
+                <div class="reveal card p-7"><div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(244,63,94,.08)"><iconify-icon icon="lucide:book-open" width="24" style="color:#F43F5E"></iconify-icon></div><h3 class="text-lg font-semibold mb-2" style="color:var(--text)">US Patent Holder</h3><p class="text-sm leading-relaxed" style="color:var(--text-secondary)">"Real-Time Financial Risk Calculation Using Stream Processing."</p><span class="text-xs font-mono mt-3 block" style="color:var(--text-tertiary)">2023</span></div>
+                <div class="reveal card p-7"><div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(99,102,241,.08)"><iconify-icon icon="lucide:heart-handshake" width="24" style="color:#6366F1"></iconify-icon></div><h3 class="text-lg font-semibold mb-2" style="color:var(--text)">Open Source Maintainer</h3><p class="text-sm leading-relaxed" style="color:var(--text-secondary)">Contributor to Kafka, Spark, Flink. Maintainer of 3 observability tools.</p><span class="text-xs font-mono mt-3 block" style="color:var(--text-tertiary)">Ongoing</span></div>
+                <div class="reveal card p-7"><div class="w-12 h-12 rounded-xl flex items-center justify-center mb-5" style="background:rgba(139,92,246,.08)"><iconify-icon icon="lucide:file-text" width="24" style="color:#8B5CF6"></iconify-icon></div><h3 class="text-lg font-semibold mb-2" style="color:var(--text)">5 Published Papers</h3><p class="text-sm leading-relaxed" style="color:var(--text-secondary)">VLDB, SIGMOD, and ICDE publications on stream processing and data systems.</p><span class="text-xs font-mono mt-3 block" style="color:var(--text-tertiary)">2019–2024</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="relative py-24 md:py-32" style="background:var(--bg-alt)">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="reveal flex items-center gap-4 mb-6"><span class="text-xs font-mono uppercase tracking-[0.2em]" style="color:var(--green)">08</span><div class="section-divider"></div><h2 class="text-3xl md:text-4xl font-bold tracking-tight" style="color:var(--text)">Get In Touch</h2><div class="section-divider"></div></div>
+            <p class="reveal text-center max-w-2xl mx-auto mb-16" style="color:var(--text-secondary)">Prefer email, WhatsApp, or a quick form? I respond within 24 hours.</p>
+            <div class="grid lg:grid-cols-5 gap-10">
+                <div class="lg:col-span-2 space-y-5">
+                    <div class="reveal-left card-flat p-6 flex items-center gap-5"><div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style="background:var(--green-light)"><iconify-icon icon="lucide:mail" width="22" style="color:var(--green)"></iconify-icon></div><div><div class="text-xs font-mono uppercase tracking-wider" style="color:var(--text-tertiary)">Email</div><div class="text-sm font-medium" style="color:var(--text)">Qadir.dev@email.com</div></div></div>
+                    <!-- WhatsApp Card -->
+                    <a href="https://wa.me/1234567890?text=Hi%20Qadir%2C%20I%20came%20across%20your%20portfolio%20and%20would%20love%20to%20connect!" target="_blank" rel="noopener" class="reveal-left card-flat p-6 flex items-center gap-5 block no-underline" style="transition-delay:100ms;text-decoration:none"><div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(37,211,102,.1)"><iconify-icon icon="logos:whatsapp-icon" width="24"></iconify-icon></div><div><div class="text-xs font-mono uppercase tracking-wider" style="color:var(--text-tertiary)">WhatsApp</div><div class="text-sm font-medium" style="color:var(--text)">+1 (234) 567-890</div></div></a>
+                    <div class="reveal-left card-flat p-6 flex items-center gap-5" style="transition-delay:200ms"><div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(6,182,212,.08)"><iconify-icon icon="lucide:linkedin" width="22" style="color:#06B6D4"></iconify-icon></div><div><div class="text-xs font-mono uppercase tracking-wider" style="color:var(--text-tertiary)">LinkedIn</div><div class="text-sm font-medium" style="color:var(--text)">linkedin.com/in/Qadir</div></div></div>
+                    <div class="reveal-left card-flat p-6 flex items-center gap-5" style="transition-delay:300ms"><div class="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style="background:rgba(99,102,241,.08)"><iconify-icon icon="lucide:github" width="22" style="color:#6366F1"></iconify-icon></div><div><div class="text-xs font-mono uppercase tracking-wider" style="color:var(--text-tertiary)">GitHub</div><div class="text-sm font-medium" style="color:var(--text)">github.com/Qadir-dev</div></div></div>
+                </div>
+                <div class="lg:col-span-3 reveal-right">
+                    <form id="contactForm" class="card p-8 space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6"><div><label class="text-xs font-mono uppercase tracking-wider block mb-2" style="color:var(--text-tertiary)">Name</label><input type="text" name="from_name" placeholder="John Doe" required class="input-field"></div><div><label class="text-xs font-mono uppercase tracking-wider block mb-2" style="color:var(--text-tertiary)">Email</label><input type="email" name="from_email" placeholder="john@company.com" required class="input-field"></div></div>
+                        <div><label class="text-xs font-mono uppercase tracking-wider block mb-2" style="color:var(--text-tertiary)">Subject</label><input type="text" name="subject" placeholder="Project Discussion" class="input-field"></div>
+                        <div><label class="text-xs font-mono uppercase tracking-wider block mb-2" style="color:var(--text-tertiary)">Message</label><textarea rows="5" name="message" placeholder="Tell me about your project or opportunity..." required class="input-field resize-none"></textarea></div>
+                        <button type="submit" id="submitBtn" class="btn-primary w-full group"><span class="flex items-center justify-center gap-2" id="btnContent">Send Message<iconify-icon icon="lucide:send" width="18" class="group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform"></iconify-icon></span></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="relative py-12" style="border-top:1px solid var(--border);background:var(--card)">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm text-white" style="background:var(--green)">R</div><span class="text-sm" style="color:var(--text-tertiary)">© 2025 Qadir. Crafted with passion.</span></div>
+                <div class="flex items-center gap-6"><a href="#" style="color:var(--text-tertiary)" class="hover:opacity-70 transition-opacity"><iconify-icon icon="lucide:github" width="20"></iconify-icon></a><a href="#" style="color:var(--text-tertiary)" class="hover:opacity-70 transition-opacity"><iconify-icon icon="lucide:linkedin" width="20"></iconify-icon></a><a href="#" style="color:var(--text-tertiary)" class="hover:opacity-70 transition-opacity"><iconify-icon icon="lucide:twitter" width="20"></iconify-icon></a><a href="#" style="color:var(--text-tertiary)" class="hover:opacity-70 transition-opacity"><iconify-icon icon="lucide:mail" width="20"></iconify-icon></a></div>
+                <div class="flex items-center gap-2 text-sm font-mono" style="color:var(--text-tertiary)"><span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>All systems operational</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    /* ===== VARIABLES FIRST ===== */
+    var particleRGB=[5,150,105],particleOpacity=0.08,particleLineOpacity=0.05,particles=[];
+    function updateParticleColors(){var s=getComputedStyle(document.documentElement),r=s.getPropertyValue('--particle-color').trim().split(',').map(function(v){return parseInt(v.trim(),10)});if(r.length===3&&r.every(function(v){return!isNaN(v)}))particleRGB=r;var o=parseFloat(s.getPropertyValue('--particle-opacity'));if(!isNaN(o))particleOpacity=o;var l=parseFloat(s.getPropertyValue('--particle-line'));if(!isNaN(l))particleLineOpacity=l}
+
+    /* ===== THEME ===== */
+    var themeSwitch=document.getElementById('themeSwitch'),htmlEl=document.documentElement;
+    function getPreferredTheme(){var s=localStorage.getItem('theme');if(s)return s;return window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}
+    function setTheme(t){htmlEl.setAttribute('data-theme',t);localStorage.setItem('theme',t);updateParticleColors()}
+    setTheme(getPreferredTheme());
+    themeSwitch.addEventListener('click',function(){setTheme(htmlEl.getAttribute('data-theme')==='light'?'dark':'light')});
+
+    /* ===== CUSTOM CURSOR ===== */
+    var dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing'),glow=document.getElementById('cursorGlow');
+    var mx=-100,my=-100,rx=-100,ry=-100;
+    document.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';glow.style.left=mx+'px';glow.style.top=my+'px'});
+    function animateRing(){rx+=(mx-rx)*0.15;ry+=(my-ry)*0.15;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animateRing)}
+    animateRing();
+    setTimeout(function(){ring.classList.add('visible')},500);
+    document.querySelectorAll('a,button,.card,.tag,.filter-btn,.tilt-card').forEach(function(el){el.addEventListener('mouseenter',function(){dot.classList.add('hovering');ring.classList.add('hovering')});el.addEventListener('mouseleave',function(){dot.classList.remove('hovering');ring.classList.remove('hovering')})});
+
+    /* ===== PRELOADER ===== */
+    window.addEventListener('load',function(){setTimeout(function(){document.getElementById('preloader').classList.add('hidden');document.querySelectorAll('#hero .reveal').forEach(function(el,i){setTimeout(function(){el.classList.add('active')},i*100)})},800)});
+
+    /* ===== PARTICLES ===== */
+    var canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+    function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}resizeCanvas();window.addEventListener('resize',resizeCanvas);
+    function Particle(){this.reset=function(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.size=Math.random()*1.5+.5;this.speedX=(Math.random()-.5)*.2;this.speedY=(Math.random()-.5)*.2;this.opacity=Math.random()*particleOpacity+particleOpacity*.3};this.update=function(){this.x+=this.speedX;this.y+=this.speedY;if(this.x<0||this.x>canvas.width||this.y<0||this.y>canvas.height)this.reset()};this.draw=function(){ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fillStyle='rgba('+particleRGB[0]+','+particleRGB[1]+','+particleRGB[2]+','+this.opacity+')';ctx.fill()};this.reset()}
+    for(var i=0;i<50;i++)particles.push(new Particle());
+    function animateParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);for(var i=0;i<particles.length;i++){particles[i].update();particles[i].draw()}for(var i=0;i<particles.length;i++){for(var j=i+1;j<particles.length;j++){var dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<110){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle='rgba('+particleRGB[0]+','+particleRGB[1]+','+particleRGB[2]+','+(particleLineOpacity*(1-dist/110))+')';ctx.lineWidth=.5;ctx.stroke()}}}requestAnimationFrame(animateParticles)}
+    animateParticles();
+
+    /* ===== HEATMAP ===== */
+    var heatmap=document.getElementById('activityHeatmap');if(heatmap){var levels=['var(--border)','rgba(5,150,105,.15)','rgba(5,150,105,.3)','rgba(5,150,105,.5)','var(--green)'];for(var w=0;w<16;w++)for(var d=0;d<7;d++){var cell=document.createElement('div');cell.className='activity-cell';var lvl=Math.random()<.3?0:Math.random()<.5?1:Math.random()<.7?2:Math.random()<.9?3:4;cell.style.background=levels[lvl];heatmap.appendChild(cell)}}
+
+    /* ===== TYPING ===== */
+    var typingTexts=['Senior Data Engineer','Backend Architect','Distributed Systems Expert','Real-Time Pipeline Builder','Open Source Contributor'],textIndex=0,charIndex=0,isDeleting=false,typingElement=document.getElementById('typingText');
+    function type(){var c=typingTexts[textIndex];if(isDeleting){typingElement.textContent=c.substring(0,charIndex-1);charIndex--}else{typingElement.textContent=c.substring(0,charIndex+1);charIndex++}var delay=isDeleting?40:80;if(!isDeleting&&charIndex===c.length){delay=2000;isDeleting=true}else if(isDeleting&&charIndex===0){isDeleting=false;textIndex=(textIndex+1)%typingTexts.length;delay=500}setTimeout(type,delay)}setTimeout(type,1200);
+
+    /* ===== SCROLL REVEAL ===== */
+    var observer=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting)en.target.classList.add('active')})},{threshold:.1,rootMargin:'0px 0px -50px 0px'});
+    document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(function(el){if(!el.closest('#hero'))observer.observe(el)});
+    var skillObs=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting)en.target.classList.add('active')})},{threshold:.5});
+    document.querySelectorAll('.skill-fill').forEach(function(el){skillObs.observe(el)});
+    var tlObs=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting)en.target.classList.add('active')})},{threshold:.1});
+    var tl=document.getElementById('timelineLine');if(tl)tlObs.observe(tl);
+    var counterObs=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting){var t=parseInt(en.target.dataset.target),c=0,inc=t/60;var timer=setInterval(function(){c+=inc;if(c>=t){c=t;clearInterval(timer)}en.target.textContent=Math.floor(c)+(t===3?'':'+')},25);counterObs.unobserve(en.target)}})},{threshold:.5});
+    document.querySelectorAll('.counter-value').forEach(function(el){counterObs.observe(el)});
+
+    /* ===== NAVBAR ===== */
+    var navbar=document.getElementById('navbar');window.addEventListener('scroll',function(){if(window.scrollY>80){navbar.style.background='var(--nav-bg)';navbar.style.backdropFilter='blur(20px)';navbar.style.borderBottom='1px solid var(--border)'}else{navbar.style.background='transparent';navbar.style.backdropFilter='none';navbar.style.borderBottom='none'}});
+    var sections=document.querySelectorAll('section[id]'),navLinks=document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll',function(){var cur='';sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)cur=s.id});navLinks.forEach(function(l){l.classList.remove('active');if(l.getAttribute('href')==='#'+cur)l.classList.add('active')})});
+
+    /* ===== MOBILE MENU ===== */
+    var menuBtn=document.getElementById('menuBtn'),mobileMenu=document.getElementById('mobileMenu'),bar1=document.getElementById('bar1'),bar2=document.getElementById('bar2'),bar3=document.getElementById('bar3'),menuOpen=false;
+    menuBtn.addEventListener('click',function(){menuOpen=!menuOpen;mobileMenu.classList.toggle('open');if(menuOpen){bar1.style.transform='rotate(45deg) translate(4px,4px)';bar2.style.opacity='0';bar3.style.transform='rotate(-45deg) translate(4px,-4px)';bar3.style.width='20px';bar3.style.alignSelf='center';document.body.style.overflow='hidden'}else{bar1.style.transform='none';bar2.style.opacity='1';bar3.style.transform='none';bar3.style.width='12px';bar3.style.alignSelf='flex-end';document.body.style.overflow=''}});
+    document.querySelectorAll('.mobile-link').forEach(function(l){l.addEventListener('click',function(){menuOpen=false;mobileMenu.classList.remove('open');bar1.style.transform='none';bar2.style.opacity='1';bar3.style.transform='none';bar3.style.width='12px';bar3.style.alignSelf='flex-end';document.body.style.overflow=''})});
+
+    /* ===== TILT ===== */
+    function tiltCard(e,el){var r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;el.style.transform='perspective(1000px) rotateX('+((y-r.height/2)/20)+'deg) rotateY('+((r.width/2-x)/20)+'deg) scale3d(1.02,1.02,1.02)'}
+    function resetTilt(el){el.style.transform='perspective(1000px) rotateX(0) rotateY(0) scale3d(1,1,1)'}
+
+    /* ===== BLOG FILTER ===== */
+    document.getElementById('blogFilters').addEventListener('click',function(e){if(!e.target.classList.contains('filter-btn'))return;document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});e.target.classList.add('active');var filter=e.target.dataset.filter;document.querySelectorAll('.blog-card').forEach(function(card){if(filter==='all'||card.dataset.tags.indexOf(filter)!==-1){card.style.display='';card.style.opacity='0';setTimeout(function(){card.style.opacity='1';card.style.transform='translateY(0)'},50)}else{card.style.display='none'}})});
+
+    /* ===== EMAIL FORM (EmailJS) ===== */
+    /*
+     * ──────────────────────────────────────────────────────────
+     *  SETUP INSTRUCTIONS FOR EMAIL:
+     *
+     *  1. Go to https://www.emailjs.com/ and create a free account
+     *  2. Create an Email Service (Gmail, Outlook, etc.)
+     *     → Copy the Service ID (e.g., "service_abc123")
+     *  3. Create an Email Template with these variables:
+     *     {{from_name}}, {{from_email}}, {{subject}}, {{message}}
+     *     → Copy the Template ID (e.g., "template_xyz789")
+     *  4. Get your Public Key from Account → API Keys
+     *     → Copy the Public Key (e.g., "abcdefghijklmnop")
+     *  5. Replace the 3 values below:
+     * ──────────────────────────────────────────────────────────
+     */
+    var EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY_HERE';     // Step 4
+    var EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID_HERE';     // Step 2
+    var EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID_HERE';    // Step 3
+
+    // Initialize EmailJS (safe — won't throw if key is placeholder)
+    try { emailjs.init(EMAILJS_PUBLIC_KEY); } catch(e) {}
+
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var btn = document.getElementById('submitBtn');
+        var content = document.getElementById('btnContent');
+        var form = e.target;
+
+        // Show loading state
+        content.innerHTML = '<iconify-icon icon="lucide:loader-2" width="18" class="animate-spin"></iconify-icon> Sending...';
+        btn.disabled = true;
+        btn.style.opacity = '0.7';
+
+        // Check if EmailJS is configured
+        if (EMAILJS_PUBLIC_KEY === 'YOUR_PUBLIC_KEY_HERE') {
+            // Fallback: open mailto link
+            var name = form.from_name.value;
+            var email = form.from_email.value;
+            var subject = encodeURIComponent(form.subject.value || 'Portfolio Contact');
+            var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\n\n' + form.message.value);
+            window.open('mailto:Qadir.dev@email.com?subject=' + subject + '&body=' + body, '_blank');
+            content.innerHTML = 'Opened Email Client <iconify-icon icon="lucide:check" width="18"></iconify-icon>';
+            setTimeout(function(){content.innerHTML = 'Send Message<iconify-icon icon="lucide:send" width="18" class="group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform"></iconify-icon>';btn.disabled=false;btn.style.opacity='1'},3000);
+            form.reset();
+            return;
+        }
+
+        // Send via EmailJS
+        emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
+            .then(function() {
+                content.innerHTML = 'Sent Successfully! <iconify-icon icon="lucide:check-circle" width="18"></iconify-icon>';
+                btn.style.background = '#059669';
+                var toast = document.getElementById('toast');
+                document.getElementById('toastMsg').textContent = 'Message sent! I\'ll get back to you within 24 hours.';
+                toast.classList.add('show');
+                setTimeout(function(){toast.classList.remove('show')}, 4000);
+                form.reset();
+                setTimeout(function(){content.innerHTML = 'Send Message<iconify-icon icon="lucide:send" width="18" class="group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform"></iconify-icon>';btn.disabled=false;btn.style.opacity='1';btn.style.background=''},3000);
+            })
+            .catch(function(error) {
+                // Fallback to mailto on error
+                var subject = encodeURIComponent(form.subject.value || 'Portfolio Contact');
+                var body = encodeURIComponent('Name: ' + form.from_name.value + '\nEmail: ' + form.from_email.value + '\n\n' + form.message.value);
+                window.open('mailto:Qadir.dev@email.com?subject=' + subject + '&body=' + body, '_blank');
+                content.innerHTML = 'Opened Email Client <iconify-icon icon="lucide:check" width="18"></iconify-icon>';
+                setTimeout(function(){content.innerHTML = 'Send Message<iconify-icon icon="lucide:send" width="18" class="group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform"></iconify-icon>';btn.disabled=false;btn.style.opacity='1'},3000);
+                form.reset();
+            });
+    });
+
+    /* ===== SMOOTH SCROLL ===== */
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector(this.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth'})})});
+    </script>
+</body>
+</html>
